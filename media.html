@@ -72,10 +72,15 @@
     </main>
 
     <script>
-        // Función para el botón superior de abrir o cerrar todas las carpetas a la vez
+        // Función para el botón superior de abrir o cerrar todas las carpetas
         function alternarTodas() {
             const carpetas = document.querySelectorAll('.carpeta-genero');
             const algunaCerrada = Array.from(carpetas).some(c => !c.open);
             carpetas.forEach(c => c.open = algunaCerrada);
         }
+
+        // Abre cualquier imagen de historia en una pestaña nueva al hacer clic
+        document.querySelectorAll('.imagen-historia').forEach(img => {
+            img.onclick = () => window.open(img.src, '_blank');
+        });
     </script>
