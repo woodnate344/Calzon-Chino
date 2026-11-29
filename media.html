@@ -19,16 +19,20 @@
         </nav>
     </header>
 
-    <main>
-        <div class="tarjeta">
-            <span class="etiqueta">Relatos & Escritos</span>
-            <h2>Historias Escritas</h2>
-            
-            <article class="historia">
-                <h3>Capítulo 1: El comienzo</h3>
-                <p>Escribe aquí tu historia completa. Cada salto de línea que hagas se respetará automáticamente.</p>
-            </article>
-        </div>
-    </main>
+    <script>
+        const listaDibujos = [
+            "Yin Yang Yo!_1.jpg",
+            "2.png"
+        ];
+
+        const galeria = document.getElementById('contenedor-dibujos');
+        listaDibujos.forEach(archivo => {
+            const img = document.createElement('img');
+            img.src = `dibujos/${archivo}`;
+            img.alt = archivo;
+            img.onclick = () => window.open(img.src, '_blank');
+            galeria.appendChild(img);
+        });
+    </script>
 </body>
 </html>
