@@ -167,3 +167,79 @@ h2 {
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
+/* Botón superior para abrir/cerrar todas las carpetas */
+.btn-todas-carpetas {
+    background-color: var(--blanco);
+    color: var(--morado-principal);
+    border: 2px solid var(--morado-principal);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-bottom: 18px;
+    transition: all 0.2s;
+}
+
+.btn-todas-carpetas:hover {
+    background-color: var(--morado-principal);
+    color: var(--blanco);
+}
+
+/* Barra de género desplegable (estilo carpeta del ejemplo) */
+.carpeta-genero {
+    background-color: var(--blanco);
+    border: 1px solid #d8dee9;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.carpeta-genero summary {
+    background-color: var(--morado-principal);
+    color: var(--blanco);
+    padding: 14px 20px;
+    font-weight: bold;
+    font-size: 1.05rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+/* Ocultar flecha por defecto del navegador */
+.carpeta-genero summary::-webkit-details-marker {
+    display: none;
+}
+
+.carpeta-genero summary:hover {
+    background-color: var(--morado-acento);
+}
+
+/* Texto indicador a la derecha como en el video */
+.carpeta-genero summary::after {
+    content: "Clic para abrir";
+    font-size: 0.8rem;
+    font-weight: normal;
+    opacity: 0.8;
+}
+
+.carpeta-genero[open] summary::after {
+    content: "Clic para cerrar";
+}
+
+/* Contenedor interno de las historias dentro de cada género */
+.contenido-genero {
+    padding: 20px;
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Ajuste para que las tarjetas dentro de una carpeta se vean bien encajadas */
+.contenido-genero .tarjeta:last-child {
+    margin-bottom: 0;
+}
