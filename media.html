@@ -20,23 +20,22 @@
     </header>
 
     <main>
+        <!-- CUADRO 1: PRIMERA HISTORIA -->
         <div class="tarjeta">
             <span class="etiqueta">Publicidad</span>
-            <h2>Calzón Chino en Diferentes Medios</h2>
+            <h2>Yin Yang Yo!</h2>
+            <p class="texto-historia">Poster promocional de la serie "Yin Yang Yo! (2006)" donde 
+                Yang le aplica un calzón chino a Carl el Villano de la serie .</p>
+            <img src="dibujos/Yin Yang Yo!_1.jpg" alt="Yin Yang Yo!" class="imagen-historia">
+        </div>
 
-    <script>
-        const listaDibujos = [
-            "Yin Yang Yo!_1.jpg",
-        ];
-
-        const galeria = document.getElementById('contenedor-dibujos');
-        listaDibujos.forEach(archivo => {
-            const img = document.createElement('img');
-            img.src = `dibujos/${archivo}`;
-            img.alt = archivo;
-            img.onclick = () => window.open(img.src, '_blank');
-            galeria.appendChild(img);
-        });
-    </script>
+        <!-- CUADRO 2: SEGUNDA HISTORIA (COPIA Y PEGA ESTE BLOQUE PARA CADA NUEVA HISTORIA) -->
+        <div class="tarjeta">
+            <span class="etiqueta">Relato</span>
+            <h2>Título de mi segunda historia</h2>
+            <p class="texto-historia">Aquí va el texto completo de tu segunda historia, separado en su propio cuadro blanco independiente.</p>
+            <img src="dibujos/otra_imagen.jpg" alt="Imagen de la segunda historia" class="imagen-historia">
+        </div>
+    </main>
 </body>
 </html>
