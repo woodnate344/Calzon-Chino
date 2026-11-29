@@ -20,22 +20,59 @@
     </header>
 
     <main>
-        <!-- CUADRO 1: PRIMERA HISTORIA -->
-        <div class="tarjeta">
-            <span class="etiqueta">Publicidad</span>
-            <h2>Yin Yang Yo!</h2>
-            <p class="texto-historia">Poster promocional de la serie "Yin Yang Yo! (2006)" donde 
-                Yang le aplica un calzón chino a Carl el Villano de la serie.</p>
-            <img src="dibujos/Yin Yang Yo!_1.jpg" alt="Yin Yang Yo!" class="imagen-historia">
-        </div>
+        <!-- Botón opcional igual al de la parte superior del video -->
+        <button class="btn-todas-carpetas" onclick="alternarTodas()">📁 Abrir / Cerrar todas las carpetas</button>
 
-        <!-- CUADRO 2: SEGUNDA HISTORIA (COPIA Y PEGA ESTE BLOQUE PARA CADA NUEVA HISTORIA) -->
-        <div class="tarjeta">
-            <span class="etiqueta">Relato</span>
-            <h2>Título de mi segunda historia</h2>
-            <p class="texto-historia">Aquí va el texto completo de tu segunda historia, separado en su propio cuadro blanco independiente.</p>
-            <img src="dibujos/otra_imagen.jpg" alt="Imagen de la segunda historia" class="imagen-historia">
-        </div>
+        <!-- GÉNERO 1: TERROR -->
+        <details class="carpeta-genero">
+            <summary>📁 Terror</summary>
+            <div class="contenido-genero">
+                
+                <div class="tarjeta">
+                    <span class="etiqueta">Terror</span>
+                    <h2>Título de la historia de terror</h2>
+                    <p class="texto-historia">Aquí va el cuerpo de tu historia de terror...</p>
+                    <img src="dibujos/ejemplo_terror.jpg" alt="Terror" class="imagen-historia">
+                </div>
+
+            </div>
+        </details>
+
+        <!-- GÉNERO 2: COMEDIA -->
+        <details class="carpeta-genero">
+            <summary>📁 Comedia</summary>
+            <div class="contenido-genero">
+
+                <div class="tarjeta">
+                    <span class="etiqueta">Publicidad</span>
+                    <h2>Yin Yang Yo!</h2>
+                    <p class="texto-historia">Aquí escribes todo el cuerpo de tu historia sobre Yin Yang Yo!.</p>
+                    <img src="dibujos/Yin Yang Yo!_1.jpg" alt="Yin Yang Yo!" class="imagen-historia">
+                </div>
+
+            </div>
+        </details>
+
+        <!-- GÉNERO 3: FANTASÍA -->
+        <details class="carpeta-genero">
+            <summary>📁 Fantasía</summary>
+            <div class="contenido-genero">
+
+                <div class="tarjeta">
+                    <span class="etiqueta">Fantasía</span>
+                    <h2>Título de la historia de fantasía</h2>
+                    <p class="texto-historia">Aquí va tu historia de fantasía...</p>
+                </div>
+
+            </div>
+        </details>
     </main>
-</body>
-</html>
+
+    <script>
+        // Función para el botón superior de abrir o cerrar todas las carpetas a la vez
+        function alternarTodas() {
+            const carpetas = document.querySelectorAll('.carpeta-genero');
+            const algunaCerrada = Array.from(carpetas).some(c => !c.open);
+            carpetas.forEach(c => c.open = algunaCerrada);
+        }
+    </script>
