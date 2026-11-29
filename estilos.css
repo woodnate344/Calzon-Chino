@@ -165,7 +165,15 @@ h2 {
     height: auto;
     margin: 20px auto 0;
     border-radius: 8px;
+    border: 2px solid #eee;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+
+.imagen-historia:hover {
+    transform: scale(1.03);
+    border-color: var(--morado-acento);
 }
 /* Botón superior para abrir/cerrar todas las carpetas */
 .btn-todas-carpetas {
