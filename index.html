@@ -20,17 +20,161 @@
     </header>
 
     <main>
-        <div class="tarjeta">
-            <span class="etiqueta">YouTube & Clips</span>
-            <h2>Mis Videos</h2>
-            <div class="grid-videos">
-                <div class="video-item">
-                    <!-- Cambia dQw4w9WgXcQ por el ID de tu video de YouTube -->
-                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
-                    <h3>Título de mi primer video</h3>
-                </div>
+        <button class="btn-todas-carpetas" onclick="alternarTodas()">📁 Abrir / Cerrar todas las carpetas</button>
+
+        <!-- ========================================================= -->
+        <!-- NIVEL 1 (A): HISTORIAS ORIGINALES                         -->
+        <!-- ========================================================= -->
+        <details class="carpeta-genero">
+            <summary>📁 Historias Originales</summary>
+            <div class="contenido-genero">
+
+                <!-- NIVEL 2: TODO PÚBLICO -->
+                <details class="carpeta-genero nivel-2">
+                    <summary>📁 Todo Público</summary>
+                    <div class="contenido-genero">
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Live Stream</summary>
+                            <div class="contenido-genero">
+                                <!-- Pega aquí tus tarjetas de videos o contenido -->
+                            </div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Historietas</summary>
+                            <div class="contenido-genero">
+                                <!-- Pega aquí tus tarjetas de historietas -->
+                            </div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Publicidad</summary>
+                            <div class="contenido-genero">
+                                <!-- Pega aquí tus tarjetas de publicidad -->
+                            </div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Post</summary>
+                            <div class="contenido-genero">
+                                <!-- Pega aquí tus tarjetas de post -->
+                            </div>
+                        </details>
+
+                    </div>
+                </details>
+
+                <!-- NIVEL 2: PÚBLICO MADURO -->
+                <details class="carpeta-genero nivel-2">
+                    <summary>📁 Público Maduro</summary>
+                    <div class="contenido-genero">
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Live Stream</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Historietas</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Publicidad</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Post</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                    </div>
+                </details>
+
             </div>
-        </div>
+        </details>
+
+        <!-- ========================================================= -->
+        <!-- NIVEL 1 (B): FAN HISTORIAS                                -->
+        <!-- ========================================================= -->
+        <details class="carpeta-genero">
+            <summary>📁 Fan Historias</summary>
+            <div class="contenido-genero">
+
+                <!-- NIVEL 2: TODO PÚBLICO -->
+                <details class="carpeta-genero nivel-2">
+                    <summary>📁 Todo Público</summary>
+                    <div class="contenido-genero">
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Live Stream</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Historietas</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Publicidad</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Post</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                    </div>
+                </details>
+
+                <!-- NIVEL 2: PÚBLICO MADURO -->
+                <details class="carpeta-genero nivel-2">
+                    <summary>📁 Público Maduro</summary>
+                    <div class="contenido-genero">
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Live Stream</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Historietas</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Publicidad</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                        <details class="carpeta-genero nivel-3">
+                            <summary>📁 Post</summary>
+                            <div class="contenido-genero"></div>
+                        </details>
+
+                    </div>
+                </details>
+
+            </div>
+        </details>
     </main>
+
+    <script>
+        // Abre o cierra todas las carpetas de los 3 niveles a la vez
+        function alternarTodas() {
+            const carpetas = document.querySelectorAll('.carpeta-genero');
+            const algunaCerrada = Array.from(carpetas).some(c => !c.open);
+            carpetas.forEach(c => c.open = algunaCerrada);
+        }
+
+        // Hace que todas las imágenes de historias se abran en otra pestaña al dar clic
+        document.querySelectorAll('.imagen-historia').forEach(img => {
+            img.onclick = () => window.open(img.src, '_blank');
+        });
+    </script>
 </body>
 </html>
