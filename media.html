@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Media - Mi Universo Creativo</title>
+    <title>Fan Arts - Mi Universo Creativo</title>
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -13,8 +13,8 @@
         <nav>
             <a href="index.html">Películas</a>
             <a href="animacion.html">Animación</a>
-            <a href="fan.html">Fan Arts</a>
-            <a href="media.html" class="activo">Media</a>
+            <a href="fan.html" class="activo">Fan Arts</a>
+            <a href="media.html">Media</a>
             <a href="bromas.html">Bromas</a>
         </nav>
     </header>
@@ -23,51 +23,43 @@
         <button class="btn-todas-carpetas" onclick="alternarTodas()">📁 Abrir / Cerrar todas las carpetas</button>
 
         <!-- ========================================================= -->
-        <!-- NIVEL 1 (A): HISTORIAS ORIGINALES                         -->
+        <!-- NIVEL 1 (A): HOMBRES                                      -->
         <!-- ========================================================= -->
         <details class="carpeta-genero">
-            <summary>📁 Historias Originales</summary>
+            <summary>📁 Hombres</summary>
             <div class="contenido-genero">
 
-                <!-- NIVEL 2: TODO PÚBLICO -->
+                <!-- NIVEL 2: ANIMACIONES -->
                 <details class="carpeta-genero nivel-2">
-                    <summary>📁 Todo Público</summary>
+                    <summary>📁 Animaciones</summary>
                     <div class="contenido-genero">
 
                         <details class="carpeta-genero nivel-3">
                             <summary>📁 Live Stream</summary>
-                            <div class="contenido-genero">
-                                <!-- Pega aquí tus tarjetas de videos o contenido -->
-                            </div>
+                            <div class="contenido-genero"></div>
                         </details>
 
                         <details class="carpeta-genero nivel-3">
                             <summary>📁 Historietas</summary>
-                            <div class="contenido-genero">
-                                <!-- Pega aquí tus tarjetas de historietas -->
-                            </div>
+                            <div class="contenido-genero"></div>
                         </details>
 
                         <details class="carpeta-genero nivel-3">
                             <summary>📁 Publicidad</summary>
-                            <div class="contenido-genero">
-                                <!-- Pega aquí tus tarjetas de publicidad -->
-                            </div>
+                            <div class="contenido-genero"></div>
                         </details>
 
                         <details class="carpeta-genero nivel-3">
-                            <summary>📁 Post</summary>
-                            <div class="contenido-genero">
-                                <!-- Pega aquí tus tarjetas de post -->
-                            </div>
+                            <summary>📁 SemiDraws</summary>
+                            <div class="contenido-genero"></div>
                         </details>
 
                     </div>
                 </details>
 
-                <!-- NIVEL 2: PÚBLICO MADURO -->
+                <!-- NIVEL 2: DIBUJOS -->
                 <details class="carpeta-genero nivel-2">
-                    <summary>📁 Público Maduro</summary>
+                    <summary>📁 Dibujos</summary>
                     <div class="contenido-genero">
 
                         <details class="carpeta-genero nivel-3">
@@ -86,7 +78,7 @@
                         </details>
 
                         <details class="carpeta-genero nivel-3">
-                            <summary>📁 Post</summary>
+                            <summary>📁 SemiDraws</summary>
                             <div class="contenido-genero"></div>
                         </details>
 
@@ -97,15 +89,15 @@
         </details>
 
         <!-- ========================================================= -->
-        <!-- NIVEL 1 (B): FAN HISTORIAS                                -->
+        <!-- NIVEL 1 (B): MUJERES                                      -->
         <!-- ========================================================= -->
         <details class="carpeta-genero">
-            <summary>📁 Fan Historias</summary>
+            <summary>📁 Mujeres</summary>
             <div class="contenido-genero">
 
-                <!-- NIVEL 2: TODO PÚBLICO -->
+                <!-- NIVEL 2: ANIMACIONES -->
                 <details class="carpeta-genero nivel-2">
-                    <summary>📁 Todo Público</summary>
+                    <summary>📁 Animaciones</summary>
                     <div class="contenido-genero">
 
                         <details class="carpeta-genero nivel-3">
@@ -131,9 +123,9 @@
                     </div>
                 </details>
 
-                <!-- NIVEL 2: PÚBLICO MADURO -->
+                <!-- NIVEL 2: DIBUJOS -->
                 <details class="carpeta-genero nivel-2">
-                    <summary>📁 Público Maduro</summary>
+                    <summary>📁 Dibujos</summary>
                     <div class="contenido-genero">
 
                         <details class="carpeta-genero nivel-3">
@@ -152,8 +144,20 @@
                         </details>
 
                         <details class="carpeta-genero nivel-3">
-                            <summary>📁 Post</summary>
-                            <div class="contenido-genero"></div>
+                            <summary>📁 SemiDraws</summary>
+                            <div class="contenido-genero">
+
+                                <!-- TARJETA CON TU IMAGEN -->
+                                <div class="tarjeta">
+                                    <span class="etiqueta">Twitter</span>
+                                    <h2>CJ Perry</h2>
+                                    <p class="texto-historia">CJ Perry tuitea una caricatura sobre como 
+                                        humilla Nia Jax con un calzón chino.</p>
+                                    
+                                    <img src="dibujos/CJ_Perry_1.jpg" alt="My Hooole!!" class="imagen-historia">
+                                </div>
+
+                            </div>
                         </details>
 
                     </div>
@@ -171,22 +175,10 @@
             carpetas.forEach(c => c.open = algunaCerrada);
         }
 
-        // Hace que todas las imágenes de historias se abran en otra pestaña al dar clic
+        // Hace que todas las imágenes se abran en otra pestaña al dar clic
         document.querySelectorAll('.imagen-historia').forEach(img => {
             img.onclick = () => window.open(img.src, '_blank');
         });
     </script>
-
-    <script>
-        // Función para el botón superior de abrir o cerrar todas las carpetas
-        function alternarTodas() {
-            const carpetas = document.querySelectorAll('.carpeta-genero');
-            const algunaCerrada = Array.from(carpetas).some(c => !c.open);
-            carpetas.forEach(c => c.open = algunaCerrada);
-        }
-
-        // Abre cualquier imagen de historia en una pestaña nueva al hacer clic
-        document.querySelectorAll('.imagen-historia').forEach(img => {
-            img.onclick = () => window.open(img.src, '_blank');
-        });
-    </script>
+</body>
+</html>
