@@ -194,7 +194,7 @@ h2 {
     color: var(--blanco);
 }
 
-/* Barra de género desplegable (estilo carpeta del ejemplo) */
+/* Jerarquía de carpetas desplegables (3 niveles) */
 .carpeta-genero {
     background-color: var(--blanco);
     border: 1px solid #d8dee9;
@@ -204,7 +204,7 @@ h2 {
     overflow: hidden;
 }
 
-.carpeta-genero summary {
+.carpeta-genero > summary {
     background-color: var(--morado-principal);
     color: var(--blanco);
     padding: 14px 20px;
@@ -219,32 +219,57 @@ h2 {
     transition: background-color 0.2s;
 }
 
-/* Ocultar flecha por defecto del navegador */
-.carpeta-genero summary::-webkit-details-marker {
+.carpeta-genero > summary::-webkit-details-marker {
     display: none;
 }
 
-.carpeta-genero summary:hover {
+.carpeta-genero > summary:hover {
     background-color: var(--morado-acento);
 }
 
-/* Texto indicador a la derecha como en el video */
-.carpeta-genero summary::after {
+.carpeta-genero > summary::after {
     content: "Clic para abrir";
     font-size: 0.8rem;
     font-weight: normal;
-    opacity: 0.8;
+    opacity: 0.85;
 }
 
-.carpeta-genero[open] summary::after {
+.carpeta-genero[open] > summary::after {
     content: "Clic para cerrar";
 }
 
-/* Contenedor interno de las historias dentro de cada género */
+/* Nivel 2: Todo Público / Público Maduro */
+.carpeta-genero.nivel-2 > summary {
+    background-color: #4f2396;
+    font-size: 1rem;
+    padding: 12px 18px;
+}
+
+.carpeta-genero.nivel-2 > summary:hover {
+    background-color: var(--morado-acento);
+}
+
+/* Nivel 3: Live Stream, Historietas, Publicidad, Post */
+.carpeta-genero.nivel-3 > summary {
+    background-color: #6b38fb;
+    font-size: 0.95rem;
+    padding: 11px 16px;
+}
+
+.carpeta-genero.nivel-3 > summary:hover {
+    background-color: #5523e0;
+}
+
+/* Contenedores internos con margen para notar la jerarquía */
 .contenido-genero {
-    padding: 20px;
+    padding: 16px 16px 16px 22px;
     background-color: #f8fafc;
     border-top: 1px solid #e2e8f0;
+}
+
+.contenido-genero > .carpeta-genero:last-child,
+.contenido-genero > .tarjeta:last-child {
+    margin-bottom: 0;
 }
 
 /* Ajuste para que las tarjetas dentro de una carpeta se vean bien encajadas */
